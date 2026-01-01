@@ -185,16 +185,20 @@ class AreaSelector(QMainWindow):
         
 
 
-        model_label = QLabel("Model:")
-        model_label.setObjectName("headerLabel")
-        layout.addWidget(model_label)
+        self.model_label = QLabel("Model:")
+        self.model_label.setObjectName("headerLabel")
+        layout.addWidget(self.model_label)
         self.model_combo = QComboBox()
         self.model_combo.addItems(self.models)
         self.model_combo.setCurrentText(self.settings.get("selected_model", "gpt-3.5"))
         self.settings["selected_model"] = self.model_combo.currentText()
         self.model_combo.currentTextChanged.connect(self.update_model)
-        self.model_combo.setEnabled(self.settings.get("translator") == "custom endpoint")
         layout.addWidget(self.model_combo)
+        
+        # Initial visibility
+        is_custom = self.settings.get("translator") == "custom endpoint"
+        self.model_label.setVisible(is_custom)
+        self.model_combo.setVisible(is_custom)
         
 
         
@@ -207,24 +211,53 @@ class AreaSelector(QMainWindow):
         self.container.adjustSize()
         self.container.move((self.width() - self.container.width()) // 2, 40)
 
+    def save_all_settings(self):
+        try:
+            data = {}
+            if os.path.exists(self.app_file):
+                try:
+                    with open(self.app_file, 'r', encoding='utf-8') as f:
+                        data = json.load(f)
+                except: data = {}
+            
+            if "app_settings" not in data: data["app_settings"] = {}
+            if "ocr_settings" not in data: data["ocr_settings"] = {}
+            if "system_settings" not in data: data["system_settings"] = {}
+            
+            data["app_settings"].update(self.settings)
+            data["ocr_settings"]["ocr_language"] = self.ocr_current
+            data["system_settings"]["selection_mode"] = self.selection_mode
+            
+            with open(self.app_file, 'w', encoding='utf-8') as f:
+                json.dump(data, f, indent=4, ensure_ascii=False)
+        except: pass
+
     def update_ocr(self, val): 
         self.ocr_current = val
+        self.save_all_settings()
         self.recenter_container()
     def update_trans(self, val):
         self.settings["translator"] = val
-        self.model_combo.setEnabled(val == "custom endpoint")
+        is_custom = val == "custom endpoint"
+        self.model_label.setVisible(is_custom)
+        self.model_combo.setVisible(is_custom)
+        self.save_all_settings()
         self.recenter_container()
     def update_src(self, val): 
         self.settings["source_lang"] = val
+        self.save_all_settings()
         self.recenter_container()
     def update_dst(self, val): 
         self.settings["target_lang"] = val
+        self.save_all_settings()
         self.recenter_container()
     def update_model(self, val): 
         self.settings["selected_model"] = val
+        self.save_all_settings()
         self.recenter_container()
     def update_edit(self, state): 
         self.settings["manual_edit"] = bool(state)
+        self.save_all_settings()
         self.recenter_container()
     
     def recenter_container(self):
@@ -233,15 +266,7 @@ class AreaSelector(QMainWindow):
     
     def update_selection_mode(self, val):
         self.selection_mode = val
-        if os.path.exists(self.app_file):
-            try:
-                with open(self.app_file, 'r', encoding='utf-8') as f:
-                    data = json.load(f)
-                if "system_settings" not in data: data["system_settings"] = {}
-                data["system_settings"]["selection_mode"] = val
-                with open(self.app_file, 'w', encoding='utf-8') as f:
-                    json.dump(data, f, indent=4)
-            except: pass
+        self.save_all_settings()
         self.polygon_points = []
         self.recenter_container()
         self.update()
