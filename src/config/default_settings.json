@@ -1,0 +1,37 @@
+{
+    "app_settings": {
+        "translator": "google translate",
+        "selected_model": "groq-llama4",
+        "source_lang": "en",
+        "target_lang": "th",
+        "hotkey": "scroll lock",
+        "timeout": 30,
+        "manual_edit": false
+    },
+    "ocr_settings": {
+        "ocr_language": "eng",
+        "ocr_languages": ["eng", "tha", "jpn", "kor", "chi_sim", "chi_tra", "eng+tha"],
+        "ocr_regex": [
+            ["/", "!"]
+        ]
+    },
+    "translation_settings": {
+        "languages": ["en", "th", "ja", "ko", "zh-CN", "zh-TW"]
+    },
+    "automation_settings": {
+        "delay_before_start": 0,
+        "delay_before_paste": 0
+    },
+    "ai_prompts": {
+        "story_context": "",
+        "default_prompt": "StoryContext:{story_context}\nTranslate this text from {source_lang} to {target_lang}\n{ocr_text}",
+        "default_system_prompt": "You are a professional translator translating manga, make it like human talk, response with only the translated text, the text is from OCR maybe have error, don't put all text in oneline it might overflow the box"
+    },
+    "system_settings": {
+        "tesseract_cmd": "",
+        "debug_mode": false,
+        "save_screenshots": false,
+        "screenshots_folder": "src/screenshots",
+        "selection_mode": "rectangle"
+    }
+}

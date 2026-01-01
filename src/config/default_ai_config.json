@@ -1,0 +1,95 @@
+{
+    "models": {
+        "groq-qwen3-32b": {
+            "url": "https://api.groq.com/openai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "qwen/qwen3-32b",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "groq-llama-3.1-8b-instant": {
+            "url": "https://api.groq.com/openai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "llama-3.1-8b-instant",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "groq-llama-3.3-70b-versatile": {
+            "url": "https://api.groq.com/openai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "llama-3.3-70b-versatile",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "groq-llama-4-maverick-17b-128e-instruct": {
+            "url": "https://api.groq.com/openai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "groq-gpt-oss-120b": {
+            "url": "https://api.groq.com/openai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "openai/gpt-oss-120b",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "cerebra-gpt-oss-120b": {
+            "url": "https://api.cerebras.ai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "gpt-oss-120b",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "cerebra-llama-3.3-70b": {
+            "url": "https://api.cerebras.ai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "llama-3.3-70b",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "cerebra-qwen-3-235b-a22b-instruct-2507": {
+            "url": "https://api.cerebras.ai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "qwen-3-235b-a22b-instruct-2507",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "cerebra-qwen-3-32b": {
+            "url": "https://api.cerebras.ai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "qwen-3-32b",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "mistral-medium-2508": {
+            "url": "https://api.mistral.ai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "mistral-medium-2508",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "mistral-large-2512": {
+            "url": "https://api.mistral.ai/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "mistral-large-2512",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "openrouter-gpt-oss-120b": {
+            "url": "https://openrouter.ai/api/v1/chat/completions",
+            "key": "YOUR_KEY",
+            "model": "openai/gpt-oss-120b:free",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        },
+        "local": {
+            "url": "http://localhost:8000/chat/completions",
+            "key": "YOUR_LOCAL_KEY",
+            "model": "local",
+            "system_prompt": "{default_system_prompt}",
+            "user_prompt": "{default_prompt}"
+        }
+    }
+}

@@ -1,0 +1,5 @@
+__pycache__/
+src/config/ai_config.json
+src/config/app_settings.json
+src/output/
+src/screenshots/
