@@ -191,24 +191,17 @@ class OCRTranslator:
                 self.settings.log(f"Model ID '{model_id}' not found in ai_config.json")
                 return None
             
-            s = models[model_id]
-            system_p_tpl = s.get("system_prompt", "{default_system_prompt}")
-            user_p_tpl = s.get("user_prompt", "{default_prompt}")
-            
-            def_sys = self.settings.prompts.get("default_system_prompt", "")
-            def_user = self.settings.prompts.get("default_prompt", "{ocr_text}")
-            
-            p_sys = system_p_tpl.replace("{default_system_prompt}", def_sys)
-            p_user = user_p_tpl.replace("{default_prompt}", def_user)
-            
             fmt = {
                 "source_lang": source_lang,
                 "target_lang": target_lang,
                 "ocr_text": text,
-                "story_context": self.settings.prompts.get("story_context", "")
+                "story_context": self.settings.prompts.get("story_context", ""),
+                "default_system_prompt": self.settings.prompts.get("default_system_prompt", ""),
+                "default_prompt": self.settings.prompts.get("default_prompt", "{ocr_text}"),
+                "max_recursion_depth": self.settings.sys.get("max_recursion_depth", 10)
             }
-            system_msg = format_string(p_sys, fmt)
-            user_msg = format_string(p_user, fmt)
+            system_msg = format_string(s.get("system_prompt", "{default_system_prompt}"), fmt)
+            user_msg = format_string(s.get("user_prompt", "{default_prompt}"), fmt)
             
             has_image = "{ocr_image}" in user_msg
             final_user_content = user_msg.replace("{ocr_image}", "")
