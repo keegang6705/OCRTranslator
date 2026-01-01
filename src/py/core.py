@@ -14,6 +14,7 @@ from pynput import mouse
 from pynput.mouse import Button, Controller
 from pynput.keyboard import Controller as KeyboardController, Key
 import re
+from src.py.string_manager import format_string
 
 class Settings:
     def __init__(self, ai_filename=None, app_filename=None, default_filename=None, default_ai_filename=None):
@@ -206,8 +207,8 @@ class OCRTranslator:
                 "ocr_text": text,
                 "story_context": self.settings.prompts.get("story_context", "")
             }
-            system_msg = p_sys.format(**fmt)
-            user_msg = p_user.format(**fmt)
+            system_msg = format_string(p_sys, fmt)
+            user_msg = format_string(p_user, fmt)
             
             has_image = "{ocr_image}" in user_msg
             final_user_content = user_msg.replace("{ocr_image}", "")

@@ -24,7 +24,7 @@
     },
     "ai_prompts": {
         "story_context": "",
-        "default_prompt": "StoryContext:{story_context}\nTranslate this text from {source_lang} to {target_lang}\n{ocr_text}",
+        "default_prompt": "{{'Context:' + story_context + '\\n' if story_context else ''}}Translate this text from {source_lang} to {target_lang}\n{ocr_text}",
         "default_system_prompt": "You are a professional translator translating manga, make it like human talk, response with only the translated text, the text is from OCR maybe have error, don't put all text in oneline it might overflow the box"
     },
     "system_settings": {
