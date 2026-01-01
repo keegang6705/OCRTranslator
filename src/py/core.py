@@ -190,7 +190,7 @@ class OCRTranslator:
             if model_id not in models:
                 self.settings.log(f"Model ID '{model_id}' not found in ai_config.json")
                 return None
-            
+            s = models[model_id]
             fmt = {
                 "source_lang": source_lang,
                 "target_lang": target_lang,
