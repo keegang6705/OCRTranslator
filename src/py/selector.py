@@ -27,7 +27,7 @@ def run_selector():
         app.processEvents()
         time.sleep(0.05)
 
-    print(json.dumps({"area": selector.selected_area, "settings": selector.settings, "ocr_lang": selector.ocr_current}))
+    print(json.dumps({"area": selector.selected_area, "settings": selector.settings, "ocr_lang": selector.ocr_current, "selection_mode": selector.selection_mode}))
 
 if __name__ == '__main__':
     run_selector()

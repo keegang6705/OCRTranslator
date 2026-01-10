@@ -42,6 +42,8 @@ def main():
                         translator.settings.data.update(res["settings"])
                     if "ocr_lang" in res:
                         translator.settings.ocr["ocr_language"] = res["ocr_lang"]
+                    if "selection_mode" in res:
+                        translator.settings.sys["selection_mode"] = res["selection_mode"]
                     translator.settings.save()
                     if area:
                         translator.screenshot_region = tuple(area)
