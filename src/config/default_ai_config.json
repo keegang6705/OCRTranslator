@@ -21,13 +21,6 @@
             "system_prompt": "{default_system_prompt}",
             "user_prompt": "{default_prompt}"
         },
-        "groq-llama-4-maverick-17b-128e-instruct": {
-            "url": "https://api.groq.com/openai/v1/chat/completions",
-            "key": "YOUR_KEY",
-            "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
-            "system_prompt": "{default_system_prompt}",
-            "user_prompt": "{default_prompt}"
-        },
         "groq-gpt-oss-120b": {
             "url": "https://api.groq.com/openai/v1/chat/completions",
             "key": "YOUR_KEY",

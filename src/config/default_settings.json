@@ -24,8 +24,8 @@
     },
     "ai_prompts": {
         "story_context": "",
-        "default_prompt": "{{'Context:' + story_context + '\\n' if story_context else ''}}Translate this text from {source_lang} to {target_lang}\n{ocr_text}",
-        "default_system_prompt": "You are a professional translator translating manga, make it like human talk, response with only the translated text, the text is from OCR maybe have error, don't put all text in oneline it might overflow the box"
+        "default_prompt": "{{('Story Context:\\n' + story_context.strip() + '\\n\\n') if story_context and story_context.strip() else ''}}Translate the following text from {source_lang} to {target_lang}. Preserve the original meaning and tone.\n\nText to translate:\n{ocr_text}",
+        "default_system_prompt": "You are a professional translator specializing in manga and comic book localization. Your task is to provide natural, human-like translations that preserve the original intent and emotional tone. Guidelines:\n- Respond with ONLY the translated text, no explanations or notes\n- Account for potential OCR errors and use context to infer correct meanings\n- Keep formatting clean and avoid putting the entire translation on a single line to prevent text overflow\n- Use colloquial, natural language appropriate for the target audience\n- Maintain character voices and speech patterns from the original work"
     },
     "system_settings": {
         "tesseract_cmd": "",
