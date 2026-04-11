@@ -285,13 +285,10 @@ class OCRTranslator:
     def execute_paste(self):
         try:
             time.sleep(self.settings.auto.get("delay_before_paste", 0.1))
-            self.keyboard.press(Key.ctrl)
-            time.sleep(0.05)
-            self.keyboard.press('v')
-            time.sleep(0.02)
-            self.keyboard.release('v')
-            time.sleep(0.05)
-            self.keyboard.release(Key.ctrl)
+            with self.keyboard.pressed(Key.ctrl):
+                self.keyboard.press('v')
+                time.sleep(0.02)
+                self.keyboard.release('v')
             time.sleep(0.1)
         except Exception as e: self.settings.log(f"[ERROR] execute_paste: {e}", debug=True)
 
